@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { getSession } from '@/lib/session';
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const session = getSession(req);
 
   if (!session && req.nextUrl.pathname.startsWith('/dashboard')) {
